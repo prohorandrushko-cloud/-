@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ЩИТ — МПЗ ДПСУ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg: #0A0F0D;
+  --surface: #111814;
+  --card: #161D19;
+  --border: #1E2B24;
+  --border2: #243020;
+  --green: #2ECC71;
+  --green-dim: #1A7A44;
+  --green-glow: rgba(46,204,113,0.15);
+  --amber: #F39C12;
+  --amber-dim: #7A4E06;
+  --red: #E74C3C;
+  --red-dim: #7A1E14;
+  --blue: #3498DB;
+  --text: #E8F0EB;
+  --text-dim: #6B7F73;
+  --text-mid: #A0B5A8;
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: hidden;
+}
+
+/* PHONE SHELL */
+.phone {
+  width: 100%;
+  max-width: 420px;
+  min-height: 100vh;
+  background: var(--bg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  flex-direction: column;
+  min-height: 100vh;
+  animation: fadeIn 0.25s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* STATUS BAR */
+.statusbar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+.statusbar .time { font-family: 'Unbounded', sans-serif; font-size: 13px; color: var(--text); }
+.statusbar .icons { display:flex; gap:6px; align-items:center; }
+.bat { width:22px; height:11px; border:1.5px solid var(--text-dim); border-radius:2px; position:relative; }
+.bat::after { content:''; position:absolute; top:50%; right:-5px; transform:translateY(-50%); width:3px; height:5px; background:var(--text-dim); border-radius:0 1px 1px 0; }
+.bat-fill { height:100%; width:70%; background:var(--green); border-radius:1px; }
+
+/* NAV BAR */
+.navbar {
+  height: 64px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-shrink: 0;
+  background: var(--surface);
+  padding-bottom: 4px;
+}
+.nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background 0.15s;
+  border: none;
+  background: none;
+  color: var(--text-dim);
+}
+.nav-btn.active { color: var(--green); }
+.nav-btn svg { width:22px; height:22px; }
+.nav-btn span { font-size: 10px; font-weight: 500; }
+
+/* SCROLL AREA */
+.scroll-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-bottom: 16px;
+}
+.scroll-area::-webkit-scrollbar { display: none; }
+
+/* ─── SPLASH ─── */
+#splash {
+  background: radial-gradient(ellipse at 50% 30%, #0D2B1A 0%, var(--bg) 65%);
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+}
+.splash-emblem {
+  width: 120px; height: 120px;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+  margin-bottom: 32px;
+  box-shadow: 0 0 40px var(--green-glow), 0 0 80px rgba(46,204,113,0.05);
+  animation: pulse-ring 3s ease infinite;
+}
+@keyframes pulse-ring {
+  0%,100% { box-shadow: 0 0 40px var(--green-glow), 0 0 80px rgba(46,204,113,0.05); }
+  50% { box-shadow: 0 0 60px rgba(46,204,113,0.3), 0 0 100px rgba(46,204,113,0.1); }
+}
+.splash-emblem svg { width: 60px; height: 60px; }
+.splash-ring {
+  position: absolute; inset: -12px;
+  border: 1px dashed var(--green-dim);
+  border-radius: 50%;
+  animation: spin 20s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.splash-title {
+  font-family: 'Unbounded', sans-serif;
+  font-size: 42px; font-weight: 900;
+  color: var(--green);
+  letter-spacing: 4px;
+  line-height: 1;
+  text-align: center;
+}
+.splash-sub {
+  font-size: 12px; font-weight: 500;
+  color: var(--text-dim);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 8px;
+}
+.splash-tagline {
+  font-size: 14px; color: var(--text-mid);
+  text-align: center; margin-top: 32px;
+  max-width: 260px; line-height: 1.6;
+}
+.splash-anon {
+  margin-top: 24px;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--green-glow);
+  border: 1px solid var(--green-dim);
+  border-radius: 100px;
+  padding: 8px 16px;
+  font-size: 12px; color: var(--green);
+}
+.btn-start {
+  margin-top: 40px;
+  width: 200px; height: 52px;
+  background: var(--green);
+  color: #0A0F0D;
+  border: none; border-radius: 100px;
+  font-family: 'Unbounded', sans-serif;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 1px; cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 4px 20px rgba(46,204,113,0.4);
+}
+.btn-start:active { transform: scale(0.96); }
+
+/* ─── HOME ─── */
+.home-header {
+  padding: 16px 20px 20px;
+  background: linear-gradient(180deg, #0D2010 0%, transparent 100%);
+}
+.home-greeting { font-size: 13px; color: var(--text-dim); margin-bottom: 4px; }
+.home-title { font-family: 'Unbounded', sans-serif; font-size: 22px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.home-title span { color: var(--green); }
+
+/* STATUS WIDGET */
+.status-widget {
+  margin: 0 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  position: relative;
+  overflow: hidden;
+}
+.status-widget::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--green), transparent);
+}
+.status-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.status-scale {
+  display: flex; gap: 4px; margin-bottom: 10px;
+}
+.status-dot {
+  flex: 1; height: 8px; border-radius: 100px;
+  background: var(--border); cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.status-dot.active { background: var(--green); }
+.status-dot.active.amber { background: var(--amber); }
+.status-dot.active.red { background: var(--red); }
+.status-dot:active { transform: scaleY(1.5); }
+.status-desc { font-size: 13px; color: var(--text-mid); }
+.status-desc strong { color: var(--text); }
+
+/* QUICK ACTIONS */
+.section-title {
+  font-size: 11px; font-weight: 600;
+  color: var(--text-dim); letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0 20px 12px;
+}
+.quick-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; padding: 0 16px; margin-bottom: 24px;
+}
+.quick-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  cursor: pointer; transition: border-color 0.2s, transform 0.1s;
+  position: relative; overflow: hidden;
+}
+.quick-card:active { transform: scale(0.97); }
+.quick-card:hover { border-color: var(--border2); }
+.quick-icon {
+  width: 40px; height: 40px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 10px; font-size: 20px;
+}
+.quick-icon.g { background: rgba(46,204,113,0.12); }
+.quick-icon.a { background: rgba(243,156,18,0.12); }
+.quick-icon.b { background: rgba(52,152,219,0.12); }
+.quick-icon.r { background: rgba(231,76,60,0.12); }
+.quick-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.quick-desc { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+
+/* EMERGENCY BANNER */
+.emergency-banner {
+  margin: 0 16px 20px;
+  background: linear-gradient(135deg, #1A0A08, #2A100A);
+  border: 1px solid var(--red-dim);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.emergency-banner:hover { border-color: var(--red); }
+.emerg-icon { font-size: 24px; }
+.emerg-text .t { font-size: 14px; font-weight: 600; color: var(--red); }
+.emerg-text .s { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+/* ─── TESTS ─── */
+.test-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.test-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; align-items: center; gap: 14px;
+  cursor: pointer; transition: border-color 0.2s, transform 0.1s;
+}
+.test-card:active { transform: scale(0.98); }
+.test-badge {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+}
+.test-info { flex: 1; }
+.test-name { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.test-meta { font-size: 11px; color: var(--text-dim); }
+.test-arrow { color: var(--text-dim); font-size: 18px; }
+
+/* ─── QUIZ ─── */
+.quiz-wrap { padding: 16px 20px; flex: 1; display: flex; flex-direction: column; }
+.quiz-progress-bar {
+  height: 3px; background: var(--border); border-radius: 100px; margin-bottom: 24px;
+}
+.quiz-progress-fill {
+  height: 100%; background: var(--green); border-radius: 100px;
+  transition: width 0.4s ease;
+}
+.quiz-counter { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; }
+.quiz-q {
+  font-size: 17px; font-weight: 600; color: var(--text);
+  line-height: 1.5; margin-bottom: 28px; flex: 1;
+}
+.quiz-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+.quiz-opt {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 14px 16px;
+  font-size: 14px; color: var(--text-mid);
+  cursor: pointer; transition: all 0.15s; display: flex; gap: 10px; align-items: center;
+}
+.quiz-opt:active { transform: scale(0.98); }
+.quiz-opt.selected { border-color: var(--green); color: var(--text); background: var(--green-glow); }
+.quiz-opt-num {
+  width: 24px; height: 24px; border-radius: 6px;
+  background: var(--border); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; flex-shrink: 0; color: var(--text-dim);
+}
+.quiz-opt.selected .quiz-opt-num { background: var(--green); color: #000; }
+.btn-next {
+  height: 52px; border-radius: 100px; border: none;
+  background: var(--green); color: #0A0F0D;
+  font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 700;
+  cursor: pointer; transition: opacity 0.2s, transform 0.1s;
+}
+.btn-next:disabled { opacity: 0.3; cursor: not-allowed; }
+.btn-next:not(:disabled):active { transform: scale(0.97); }
+
+/* ─── RESULT ─── */
+.result-wrap { padding: 24px 20px; display: flex; flex-direction: column; align-items: center; }
+.result-circle {
+  width: 120px; height: 120px; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  margin-bottom: 20px; position: relative;
+}
+.result-score { font-family: 'Unbounded', sans-serif; font-size: 36px; font-weight: 900; }
+.result-max { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+.result-title { font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 8px; text-align: center; }
+.result-desc { font-size: 14px; color: var(--text-mid); text-align: center; line-height: 1.6; margin-bottom: 24px; }
+.result-recs {
+  width: 100%; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px; margin-bottom: 20px;
+}
+.result-recs-title { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 12px; }
+.rec-item { display: flex; gap: 10px; margin-bottom: 10px; }
+.rec-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.rec-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+.btn-secondary {
+  height: 48px; border-radius: 100px; border: 1px solid var(--border);
+  background: transparent; color: var(--text);
+  font-size: 14px; font-weight: 500;
+  cursor: pointer; transition: border-color 0.2s;
+  padding: 0 24px;
+}
+.btn-secondary:hover { border-color: var(--green); color: var(--green); }
+
+/* ─── TECHNIQUES ─── */
+.tech-cats { display: flex; gap: 8px; padding: 0 16px 16px; overflow-x: auto; scrollbar-width: none; }
+.tech-cats::-webkit-scrollbar { display: none; }
+.tech-cat {
+  padding: 7px 14px; border-radius: 100px; white-space: nowrap;
+  font-size: 12px; font-weight: 500; cursor: pointer;
+  border: 1px solid var(--border); color: var(--text-dim);
+  background: var(--card); transition: all 0.15s;
+  flex-shrink: 0;
+}
+.tech-cat.active { background: var(--green-glow); border-color: var(--green); color: var(--green); }
+.tech-list { padding: 0 16px; display: flex; flex-direction: column; gap: 10px; }
+.tech-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); overflow: hidden;
+  cursor: pointer; transition: border-color 0.2s;
+}
+.tech-card:hover { border-color: var(--border2); }
+.tech-header { padding: 14px 16px; display: flex; align-items: center; gap: 12px; }
+.tech-emoji { font-size: 24px; }
+.tech-info { flex: 1; }
+.tech-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.tech-tag { font-size: 11px; color: var(--text-dim); margin-top: 2px; }
+.tech-chevron { color: var(--text-dim); font-size: 16px; transition: transform 0.2s; }
+.tech-card.open .tech-chevron { transform: rotate(90deg); }
+.tech-body {
+  display: none; padding: 0 16px 16px;
+  border-top: 1px solid var(--border);
+}
+.tech-card.open .tech-body { display: block; }
+.tech-step {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+.tech-step:last-child { border-bottom: none; }
+.step-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--green-glow); border: 1px solid var(--green-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--green);
+  flex-shrink: 0; margin-top: 1px;
+}
+.step-text { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
+.step-text strong { color: var(--text); }
+
+/* ─── SOS ─── */
+.sos-wrap { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.sos-alert {
+  background: linear-gradient(135deg, rgba(231,76,60,0.1), rgba(231,76,60,0.05));
+  border: 1px solid var(--red-dim); border-radius: var(--radius); padding: 16px;
+}
+.sos-alert-title { font-size: 15px; font-weight: 700; color: var(--red); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.sos-alert-text { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+.sos-section-title { font-size: 12px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1.5px; padding-top: 4px; }
+.sos-cards { display: flex; flex-direction: column; gap: 8px; }
+.sos-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+}
+.sos-num {
+  width: 28px; height: 28px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; flex-shrink: 0;
+}
+.sos-card-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.sos-card-text { font-size: 12px; color: var(--text-dim); line-height: 1.5; }
+
+.breathing-wrap {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+}
+.breath-circle {
+  width: 100px; height: 100px; border-radius: 50%;
+  background: var(--green-glow); border: 2px solid var(--green-dim);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; color: var(--green);
+  cursor: pointer; transition: all 0.3s;
+  position: relative;
+}
+.breath-circle.breathing {
+  animation: breathe 4s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1); background: var(--green-glow); }
+  50% { transform: scale(1.3); background: rgba(46,204,113,0.25); border-color: var(--green); box-shadow: 0 0 30px var(--green-glow); }
+}
+.breath-guide { font-size: 13px; color: var(--text-mid); text-align: center; line-height: 1.5; }
+
+/* ─── PAGE HEADERS ─── */
+.page-header {
+  padding: 12px 20px 20px;
+  display: flex; align-items: center; gap: 12px;
+}
+.back-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--card); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+  font-size: 16px; color: var(--text); transition: border-color 0.2s;
+}
+.back-btn:hover { border-color: var(--green); }
+.page-title { font-family: 'Unbounded', sans-serif; font-size: 18px; font-weight: 700; color: var(--text); }
+
+/* HEADER TOP */
+.screen-header {
+  padding: 8px 20px 16px;
+}
+.screen-header .title { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; }
+.screen-header .sub { font-size: 12px; color: var(--text-dim); margin-top: 4px; }
+
+/* TAG CHIPS */
+.chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 100px;
+  font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.chip.green { background: var(--green-glow); color: var(--green); border: 1px solid var(--green-dim); }
+.chip.amber { background: rgba(243,156,18,0.1); color: var(--amber); border: 1px solid var(--amber-dim); }
+.chip.red { background: rgba(231,76,60,0.1); color: var(--red); border: 1px solid var(--red-dim); }
+
+/* INFO CARDS */
+.info-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  margin: 0 16px 10px;
+}
+.info-card-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+.info-card-text { font-size: 13px; color: var(--text-mid); line-height: 1.6; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 8px 16px 16px; }
+
+</style>
+</head>
+<body>
+<div class="phone">
+
+<!-- ═══════════════ SPLASH ═══════════════ -->
+<div id="splash" class="screen active">
+  <div class="splash-emblem">
+    <div class="splash-ring"></div>
+    <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 4L8 14V28C8 40.5 17.5 51.8 30 56C42.5 51.8 52 40.5 52 28V14L30 4Z" stroke="#2ECC71" stroke-width="2" fill="rgba(46,204,113,0.08)"/>
+      <path d="M20 30L27 37L42 22" stroke="#2ECC71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="splash-title">ЩИТ</div>
+  <div class="splash-sub">МПЗ · ДПСУ · Самодопомога</div>
+  <div class="splash-tagline">Психологічна підтримка для кожного бійця. Анонімно. Без реєстрації.</div>
+  <div class="splash-anon">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    Ваші дані не зберігаються
+  </div>
+  <button class="btn-start" onclick="goHome()">РОЗПОЧАТИ →</button>
+</div>
+
+<!-- ═══════════════ HOME ═══════════════ -->
+<div id="home" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons">
+      <svg width="15" height="11" viewBox="0 0 15 11" fill="var(--text-dim)"><rect x="0" y="7" width="3" height="4" rx="0.5"/><rect x="4" y="4" width="3" height="7" rx="0.5"/><rect x="8" y="1" width="3" height="10" rx="0.5"/><rect x="12" y="0" width="3" height="11" rx="0.5" opacity="0.3"/></svg>
+      <div class="bat"><div class="bat-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="scroll-area">
+    <div class="home-header">
+      <div class="home-greeting">Доброго дня, боєць 🛡</div>
+      <div class="home-title">Як ти <span>сьогодні</span>?</div>
+    </div>
+
+    <!-- STATUS WIDGET -->
+    <div class="status-widget">
+      <div class="status-label">Оціни свій стан (анонімно)</div>
+      <div class="status-scale" id="statusScale">
+        <div class="status-dot" onclick="setStatus(1)"></div>
+        <div class="status-dot" onclick="setStatus(2)"></div>
+        <div class="status-dot" onclick="setStatus(3)"></div>
+        <div class="status-dot" onclick="setStatus(4)"></div>
+        <div class="status-dot" onclick="setStatus(5)"></div>
+        <div class="status-dot" onclick="setStatus(6)"></div>
+        <div class="status-dot" onclick="setStatus(7)"></div>
+        <div class="status-dot" onclick="setStatus(8)"></div>
+        <div class="status-dot" onclick="setStatus(9)"></div>
+        <div class="status-dot" onclick="setStatus(10)"></div>
+      </div>
+      <div class="status-desc" id="statusDesc">Натисни на шкалу для оцінки</div>
+    </div>
+
+    <!-- QUICK ACTIONS -->
+    <div class="section-title">Швидкий доступ</div>
+    <div class="quick-grid">
+      <div class="quick-card" onclick="showScreen('tests')">
+        <div class="quick-icon g">🧠</div>
+        <div class="quick-name">Тести</div>
+        <div class="quick-desc">Оцінка стану нервової системи</div>
+      </div>
+      <div class="quick-card" onclick="showScreen('techniques')">
+        <div class="quick-icon a">🌬</div>
+        <div class="quick-name">Техніки</div>
+        <div class="quick-desc">Саморегуляція і заспокоєння</div>
+      </div>
+      <div class="quick-card" onclick="showScreen('sos')">
+        <div class="quick-icon r">🆘</div>
+        <div class="quick-name">СОС</div>
+        <div class="quick-desc">Гострий стрес і перша допомога</div>
+      </div>
+      <div class="quick-card" onclick="showScreen('info')">
+        <div class="quick-icon b">📋</div>
+        <div class="quick-name">Довідка</div>
+        <div class="quick-desc">Симптоми, МГП, нормативи</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- EMERGENCY -->
+    <div class="emergency-banner" onclick="showScreen('sos')">
+      <div class="emerg-icon">🆘</div>
+      <div class="emerg-text">
+        <div class="t">Відчуваєш гострий стрес?</div>
+        <div class="s">Швидка допомога тут →</div>
+      </div>
+    </div>
+
+    <!-- TIP -->
+    <div class="info-card" style="margin-bottom:0">
+      <div class="info-card-title">💡 Знай факт</div>
+      <div class="info-card-text">Сон 3 год./ніч зберігає <strong style="color:var(--green)">91% боєздатності</strong> на 9+ днів. Сон 0 год. — повна втрата за 3 дні. Відпочинок — це тактика.</div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn active" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span>Тести</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('techniques')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Техніки</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('sos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>СОС</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════ TESTS ═══════════════ -->
+<div id="tests" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="page-header">
+    <div class="back-btn" onclick="showScreen('home')">←</div>
+    <div class="page-title">Тести</div>
+  </div>
+
+  <div class="scroll-area">
+    <div class="test-list">
+      <div class="test-card" onclick="startTest('nervSystem')">
+        <div class="test-badge" style="background:rgba(46,204,113,0.1)">🧠</div>
+        <div class="test-info">
+          <div class="test-name">Тип нервової системи</div>
+          <div class="test-meta">10 питань · ~3 хв · Офіційна методика ДПСУ</div>
+        </div>
+        <div class="test-arrow">›</div>
+      </div>
+      <div class="test-card" onclick="startTest('stress')">
+        <div class="test-badge" style="background:rgba(243,156,18,0.1)">⚡</div>
+        <div class="test-info">
+          <div class="test-name">Рівень бойового стресу</div>
+          <div class="test-meta">8 питань · ~2 хв · Самооцінка</div>
+        </div>
+        <div class="test-arrow">›</div>
+      </div>
+      <div class="test-card" onclick="startTest('readiness')">
+        <div class="test-badge" style="background:rgba(52,152,219,0.1)">🎯</div>
+        <div class="test-info">
+          <div class="test-name">Психологічна готовність до бою</div>
+          <div class="test-meta">6 питань · ~2 хв · Для командирів</div>
+        </div>
+        <div class="test-arrow">›</div>
+      </div>
+    </div>
+
+    <div class="divider" style="margin-top:20px"></div>
+    <div class="info-card">
+      <div class="info-card-title">🔒 Анонімність</div>
+      <div class="info-card-text">Результати не передаються командиру та не зберігаються на сервері. Тест — лише для тебе.</div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn active" onclick="showScreen('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span>Тести</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('techniques')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Техніки</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('sos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>СОС</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════ QUIZ ═══════════════ -->
+<div id="quiz" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="page-header">
+    <div class="back-btn" onclick="showScreen('tests')">←</div>
+    <div class="page-title" id="quizTitle">Тест</div>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-progress-bar">
+      <div class="quiz-progress-fill" id="quizProgress" style="width:10%"></div>
+    </div>
+    <div class="quiz-counter" id="quizCounter">Питання 1 з 10</div>
+    <div class="quiz-q" id="quizQuestion">Питання тут...</div>
+    <div class="quiz-options" id="quizOptions"></div>
+    <button class="btn-next" id="quizNext" onclick="nextQuestion()" disabled>Далі →</button>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT ═══════════════ -->
+<div id="result" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="page-header">
+    <div class="back-btn" onclick="showScreen('tests')">←</div>
+    <div class="page-title">Результат</div>
+  </div>
+  <div class="scroll-area">
+    <div class="result-wrap" id="resultContent"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ TECHNIQUES ═══════════════ -->
+<div id="techniques" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="screen-header" style="padding:12px 20px 8px">
+    <div class="title">Техніки</div>
+    <div class="sub">Саморегуляція в польових умовах</div>
+  </div>
+
+  <div class="scroll-area">
+    <div class="tech-cats" id="techCats">
+      <div class="tech-cat active" onclick="filterTech('all',this)">Всі</div>
+      <div class="tech-cat" onclick="filterTech('breath',this)">Дихання</div>
+      <div class="tech-cat" onclick="filterTech('body',this)">Тіло</div>
+      <div class="tech-cat" onclick="filterTech('mind',this)">Розум</div>
+      <div class="tech-cat" onclick="filterTech('quick',this)">Швидкі</div>
+    </div>
+    <div class="tech-list" id="techList"></div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span>Тести</span>
+    </button>
+    <button class="nav-btn active" onclick="showScreen('techniques')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Техніки</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('sos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>СОС</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════ SOS ═══════════════ -->
+<div id="sos" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="screen-header" style="padding:12px 20px 8px">
+    <div class="title" style="color:var(--red)">СОС</div>
+    <div class="sub">Перша психологічна допомога</div>
+  </div>
+  <div class="scroll-area">
+    <div class="sos-wrap">
+      <div class="sos-alert">
+        <div class="sos-alert-title">🆘 Відчуваєш гострий стрес?</div>
+        <div class="sos-alert-text">Зроби ОДИН крок прямо зараз — запусти дихальну вправу нижче. Це займе 60 секунд і значно знизить тривогу.</div>
+      </div>
+
+      <!-- BREATHING -->
+      <div class="breathing-wrap">
+        <div style="font-size:13px;color:var(--text-dim);text-align:center">Тактичне дихання «4-4-4-4»</div>
+        <div class="breath-circle" id="breathCircle" onclick="toggleBreath()">СТАРТ</div>
+        <div class="breath-guide" id="breathGuide">Натисни щоб розпочати.<br>Вдих 4 сек → Затримка 4 → Видих 4 → Пауза 4</div>
+      </div>
+
+      <div class="sos-section-title">Ознаки гострої реакції на стрес</div>
+      <div class="sos-cards">
+        <div class="sos-card">
+          <div class="sos-num" style="background:rgba(231,76,60,0.15);color:var(--red)">1</div>
+          <div>
+            <div class="sos-card-title">Фізичні симптоми</div>
+            <div class="sos-card-text">Тремтіння рук, прискорене серцебиття, утруднене дихання, оніміння, надмірна пітливість</div>
+          </div>
+        </div>
+        <div class="sos-card">
+          <div class="sos-num" style="background:rgba(243,156,18,0.15);color:var(--amber)">2</div>
+          <div>
+            <div class="sos-card-title">Психологічні симптоми</div>
+            <div class="sos-card-text">Паніка, відчуття нереальності, «тунельний зір», неможливість думати, плутанина</div>
+          </div>
+        </div>
+        <div class="sos-card">
+          <div class="sos-num" style="background:rgba(52,152,219,0.15);color:var(--blue)">3</div>
+          <div>
+            <div class="sos-card-title">Поведінкові симптоми</div>
+            <div class="sos-card-text">Завмирання, імпульсивні дії, нездатність виконати команду, агресія або апатія</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sos-section-title">Алгоритм першої допомоги товаришу</div>
+      <div class="sos-cards">
+        <div class="sos-card">
+          <div class="sos-num" style="background:var(--green-glow);color:var(--green)">①</div>
+          <div>
+            <div class="sos-card-title">Безпека</div>
+            <div class="sos-card-text">Відведи від небезпеки. Встанови контакт. Кажи спокійно: «Я тут. Ти в безпеці»</div>
+          </div>
+        </div>
+        <div class="sos-card">
+          <div class="sos-num" style="background:var(--green-glow);color:var(--green)">②</div>
+          <div>
+            <div class="sos-card-title">Дихання</div>
+            <div class="sos-card-text">Разом виконай 4-4-4-4 дихання. Командуй вголос: «Вдих — 2 — 3 — 4...»</div>
+          </div>
+        </div>
+        <div class="sos-card">
+          <div class="sos-num" style="background:var(--green-glow);color:var(--green)">③</div>
+          <div>
+            <div class="sos-card-title">Заземлення «5-4-3-2-1»</div>
+            <div class="sos-card-text">Назви 5 речей які бачиш, 4 які чуєш, 3 можеш торкнутися, 2 запахи, 1 смак</div>
+          </div>
+        </div>
+        <div class="sos-card">
+          <div class="sos-num" style="background:var(--green-glow);color:var(--green)">④</div>
+          <div>
+            <div class="sos-card-title">Доповідь командиру</div>
+            <div class="sos-card-text">Якщо стан не поліпшується — доповісти командиру. Це не слабкість, це статут.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <button class="nav-btn" onclick="showScreen('home')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12L12 3l9 9"/><path d="M9 21V12h6v9"/></svg>
+      <span>Головна</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('tests')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+      <span>Тести</span>
+    </button>
+    <button class="nav-btn" onclick="showScreen('techniques')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      <span>Техніки</span>
+    </button>
+    <button class="nav-btn active" onclick="showScreen('sos')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span>СОС</span>
+    </button>
+  </nav>
+</div>
+
+<!-- ═══════════════ INFO ═══════════════ -->
+<div id="info" class="screen">
+  <div class="statusbar">
+    <span class="time">09:41</span>
+    <div class="icons"><div class="bat"><div class="bat-fill"></div></div></div>
+  </div>
+  <div class="page-header">
+    <div class="back-btn" onclick="showScreen('home')">←</div>
+    <div class="page-title">Довідка</div>
+  </div>
+  <div class="scroll-area">
+    <div class="info-card">
+      <div class="info-card-title">📜 Нормативна база</div>
+      <div class="info-card-text">• Наказ АДПСУ № 185 від 21.10.2024<br>• Бойовий статут СВ ЗСУ ч.II (№605, 2016)<br>• Орг.-метод. вказівки МПЗ ДПСУ 2025<br>• Метод. рекомендації з МПЗ в умовах б/д</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">🧩 Що таке МПЗ?</div>
+      <div class="info-card-text">Морально-психологічне забезпечення — вид всебічного забезпечення, спрямований на формування, підтримання та відновлення морально-психологічного стану особового складу. Три напрями: <strong>моральна підтримка</strong>, <strong>психологічне забезпечення</strong>, <strong>соціальна робота</strong>.</div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">⚡ Типи нервової системи</div>
+      <div class="info-card-text">
+        <strong style="color:var(--red)">Слабкий (15%)</strong> — повна втрата боєздатності під навантаженням<br><br>
+        <strong style="color:var(--amber)">Середній (70%)</strong> — короткочасне зниження, швидке відновлення<br><br>
+        <strong style="color:var(--green)">Сильний (15%)</strong> — без відчутного впливу стресу на дієздатність
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-title">😴 Сон і боєздатність</div>
+      <div class="info-card-text">
+        <strong style="color:var(--red)">0 год.</strong> → повна втрата за 3 дні<br>
+        <strong style="color:var(--amber)">1.5 год./ніч</strong> → 50% боєздатності на 6 днів<br>
+        <strong style="color:var(--green)">3 год./ніч</strong> → 91% боєздатності на 9+ днів
+      </div>
+    </div>
+    <div class="info-card" style="margin-bottom:20px">
+      <div class="info-card-title">📞 Куди звернутись</div>
+      <div class="info-card-text">• Психолог підрозділу (заступник по РП)<br>• Медичний персонал<br>• Лінія психологічної допомоги ветеранам<br>• Telphone: 0 800 33 28 29 (безкоштовно)</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ JS ═══════════════ -->
+<script>
+// ── NAVIGATION ──────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goHome() { showScreen('home'); }
+
+// ── STATUS SCALE ────────────────────────────
+function setStatus(val) {
+  const dots = document.querySelectorAll('.status-dot');
+  const desc = document.getElementById('statusDesc');
+  dots.forEach((d,i) => {
+    d.classList.toggle('active', i < val);
+    d.classList.remove('amber','red');
+    if (i < val) {
+      if (val <= 3) d.classList.add('red');
+      else if (val <= 6) d.classList.add('amber');
+    }
+  });
+  const msgs = {
+    1:'😔 Дуже погано. <strong>Рекомендуємо: СОС</strong>',
+    2:'😔 Погано. <strong>Рекомендуємо: дихальні техніки</strong>',
+    3:'😟 Нижче норми. <strong>Рекомендуємо: техніки заземлення</strong>',
+    4:'😐 Задовільно. <strong>Рекомендуємо: моніторинг стану</strong>',
+    5:'😐 Задовільно. <strong>Стан прийнятний</strong>',
+    6:'🙂 Нормально. <strong>Так тримати</strong>',
+    7:'🙂 Добре. <strong>Стан стабільний</strong>',
+    8:'😊 Добре. <strong>Психологічний стан в нормі</strong>',
+    9:'😊 Відмінно. <strong>Відмінний бойовий дух</strong>',
+    10:'💪 Максимально. <strong>Готовий до виконання завдань</strong>'
+  };
+  desc.innerHTML = msgs[val] || 'Натисни на шкалу';
+}
+
+// ── TESTS DATA ───────────────────────────────
+const tests = {
+  nervSystem: {
+    title: 'Тип нервової системи',
+    questions: [
+      { q: 'Як ти реагуєш на раптовий гучний звук (вибух, постріл)?', opts: ['Завмираю і не можу діяти','Різко реагую, але швидко беру себе в руки','Реагую спокійно і одразу дію'] },
+      { q: 'Після важкого бою або напруженого завдання ти:', opts: ['Довго не можеш заспокоїтись і не спиш','Деякий час підвищений, потім нормалізується','Швидко відновлюєшся і засинаєш'] },
+      { q: 'При виконанні кількох завдань одночасно ти:', opts: ['Плутаюсь і роблю помилки','Справляюсь, але з напруженням','Легко перемикаюсь між завданнями'] },
+      { q: 'Коли командир кричить або сварить, ти:', opts: ['Впадаю в паніку або ступор','Злюся, але продовжую роботу','Зберігаю спокій і виконую'] },
+      { q: 'Твоя реакція на монотонну, тривалу роботу (варта, марш):', opts: ['Дуже важко, швидко виснажуюся','Терплю, але до кінця падає якість','Витривалий, можу довго без проблем'] },
+      { q: 'Коли план раптово змінюється у бою:', opts: ['Стресую і не можу переорієнтуватися','Адаптуюсь, але потрібен час','Легко адаптуюся до нових умов'] },
+      { q: 'Як ти спиш перед відповідальним завданням?', opts: ['Не можу заснути, думки крутяться','Трохи гірше, ніж зазвичай','Сплю нормально'] },
+      { q: 'Після втрати бойового побратима ти:', opts: ['Довго не можу функціонувати','Тяжко, але через час продовжую','Виконую завдання, хоча боляче'] },
+      { q: 'Твій рівень витривалості при фізичному і психічному навантаженні:', opts: ['Низький — швидко вичерпуюся','Середній — можу, але нелегко','Високий — тримаюсь довго'] },
+      { q: 'Наскільки важко тобі відновитися після стресової ситуації?', opts: ['Дуже важко, потребує днів','Кілька годин-доба','Швидко, зазвичай протягом години'] }
+    ],
+    score: (answers) => answers.reduce((s, a) => s + a, 0),
+    result: (score) => {
+      if (score <= 13) return {
+        label: 'Слабкий тип НС', color: 'var(--red)',
+        desc: 'Твоя нервова система чутлива до стресових факторів. Це не вада — ти, ймовірно, дуже уважний і empathic. Але в бойових умовах потрібна додаткова психологічна підготовка.',
+        recs: ['Регулярно виконуй дихальні техніки для зниження тривожності','Заздалегідь готуйся до можливих стресових ситуацій','Повідом психолога підрозділу — разом розробите план підтримки','Не бери на себе надто багато одночасних завдань']
+      };
+      if (score <= 23) return {
+        label: 'Середній тип НС', color: 'var(--amber)',
+        desc: 'Більшість воїнів (70%) мають цей тип. Ти добре справляєшся з більшістю ситуацій, але при тривалому або сильному стресі є тимчасове зниження функціональності.',
+        recs: ['Слідкуй за якістю сну — мінімум 3 год./ніч','Практикуй техніки саморегуляції для відновлення','Говори з побратимами — взаємопідтримка підвищує стійкість','У разі тривалих операцій плануй «точки перезавантаження»']
+      };
+      return {
+        label: 'Сильний тип НС', color: 'var(--green)',
+        desc: 'Твоя нервова система стійка до стресових факторів бойових умов. Ти зберігаєш боєздатність навіть при екстремальному навантаженні.',
+        recs: ['Використовуй свою стійкість щоб підтримувати побратимів','Слідкуй за ознаками накопиченого стресу — він все одно є','Будь ресурсом для підрозділу, але не забувай про себе','Навчи техніки саморегуляції тих, хто поряд']
+      };
+    }
+  },
+  stress: {
+    title: 'Рівень бойового стресу',
+    questions: [
+      { q: 'Як часто у тебе порушується сон (кошмари, безсоння, часті пробудження)?', opts: ['Майже щодня','Кілька разів на тиждень','Рідко або ніколи'] },
+      { q: 'Чи є у тебе нав\'язливі спогади про важкі події бою (флешбеки)?', opts: ['Так, часто і вони заважають','Інколи, але контрольовано','Ні, або дуже рідко'] },
+      { q: 'Як ти реагуєш на звуки схожі на постріли або вибухи?', opts: ['Сильна панічна реакція','Помітна реакція, але швидко проходить','Нормальна бойова пильність'] },
+      { q: 'Чи відчуваєш ти відстороненість від того, що відбувається навколо?', opts: ['Так, часто «йду в себе»','Іноді, після важких ситуацій','Ні, завжди присутній тут і зараз'] },
+      { q: 'Як змінилась твоя дратівливість і агресивність?', opts: ['Значно зросла, важко контролювати','Трохи вища, ніж зазвичай','Без змін або знизилась'] },
+      { q: 'Чи уникаєш ти розмов про бойові події з побратимами?', opts: ['Так, намагаюсь уникати','Іноді, залежить від події','Можу говорити відкрито'] },
+      { q: 'Чи відчуваєш ти фізичну напруженість: болі в спині, голові, м\'язах?', opts: ['Постійно, дуже заважає','Іноді, після навантажень','Рідко, в межах норми'] },
+      { q: 'Як ти оцінюєш свою здатність радіти або відчувати задоволення?', opts: ['Майже нічого не приносить задоволення','Знизилась, але є речі що радують','Нормально, можу радіти'] }
+    ],
+    score: (answers) => answers.reduce((s, a) => s + a, 0),
+    result: (score) => {
+      if (score <= 7) return {
+        label: 'Низький рівень стресу', color: 'var(--green)',
+        desc: 'Твій психологічний стан стабільний. Ознак патологічного стресу не виявлено. Продовжуй підтримувати психологічну гігієну.',
+        recs: ['Підтримуй режим сну і відпочинку','Зберігай соціальні зв\'язки з побратимами','Регулярно виконуй фізичні вправи','Продовжуй поточний підхід до самопідтримки']
+      };
+      if (score <= 14) return {
+        label: 'Помірний рівень стресу', color: 'var(--amber)',
+        desc: 'Є певні ознаки накопиченого стресу. Це нормально для бойових умов, але потребує уваги. Рекомендуємо техніки саморегуляції.',
+        recs: ['Використовуй дихальні техніки щодня, 5-10 хвилин','Поговори з довіреною людиною — психолог або побратим','Підвищ якість та тривалість сну (мінімум 3 год.)','Уникай алкоголю як способу «зняти стрес»']
+      };
+      return {
+        label: 'Високий рівень стресу', color: 'var(--red)',
+        desc: 'Виявлені значні ознаки бойового стресу. Це не слабкість — це нормальна реакція на ненормальні умови. Важливо звернутись за підтримкою.',
+        recs: ['Поговори з психологом підрозділу — анонімно або відкрито','Це дозволяє наказ і захищає твою боєздатність','Використовуй техніки СОС при загостренні','Не ізолюйся — підтримка побратимів критично важлива']
+      };
+    }
+  },
+  readiness: {
+    title: 'Психологічна готовність',
+    questions: [
+      { q: 'Чи розумієш ти мету та значення поточного бойового завдання?', opts: ['Ні, не розумію навіщо це','Частково розумію','Так, чітко розумію і підтримую'] },
+      { q: 'Чи довіряєш ти своєму командиру і його рішенням?', opts: ['Ні, маю великі сумніви','Здебільшого так, деякі питання є','Так, повністю довіряю'] },
+      { q: 'Наскільки ти впевнений у своїй зброї та спорядженні?', opts: ['Не впевнений, є проблеми','Більш-менш, але є питання','Повністю готовий технічно'] },
+      { q: 'Чи відчуваєш ти підтримку побратимів поряд?', opts: ['Ні, відчуваю себе самотньо','Є деяка підтримка','Так, поряд надійні люди'] },
+      { q: 'Яка твоя мотивація до виконання завдання?', opts: ['Дуже низька, не хочу','Нейтральна, виконаю по обов\'язку','Висока, готовий і хочу виконати'] },
+      { q: 'Чи є у тебе страх, який заважає діяти ефективно?', opts: ['Так, страх паралізує','Є страх але я його контролюю','Здоровий страх є, але не заважає'] }
+    ],
+    score: (answers) => answers.reduce((s, a) => s + a, 0),
+    result: (score) => {
+      if (score <= 6) return {
+        label: 'Низька готовність', color: 'var(--red)',
+        desc: 'Є суттєві психологічні бар\'єри для ефективного виконання завдань. Рекомендується бесіда з командиром або психологом до виходу.',
+        recs: ['Поговори чесно з командиром про свій стан','Попроси роз\'яснення мети та завдання','Встанови контакт з побратимом якому довіряєш','Виконай дихальну вправу перед виходом']
+      };
+      if (score <= 10) return {
+        label: 'Помірна готовність', color: 'var(--amber)',
+        desc: 'Загальна готовність є, але є окремі аспекти які потребують уваги. Звернись до командира за роз\'ясненням відкритих питань.',
+        recs: ['Уточни у командира неясні моменти завдання','Перевір спорядження і переконайся в готовності','Поговори з побратимами, налаштуйся на взаємодію','Використай 5 хвилин для дихальної підготовки']
+      };
+      return {
+        label: 'Висока готовність', color: 'var(--green)',
+        desc: 'Ти психологічно готовий до виконання завдання. Мотивація, довіра і стійкість — на потрібному рівні.',
+        recs: ['Підтримай побратимів які можуть потребувати підтримки','Залишайся пильним — готовність не означає відсутність ризику','Слідкуй за своїм станом під час виконання завдання','Поділись своїм налаштуванням з командиром']
+      };
+    }
+  }
+};
+
+let currentTest = null, currentQ = 0, answers = [];
+
+function startTest(testId) {
+  currentTest = testId;
+  currentQ = 0;
+  answers = [];
+  const t = tests[testId];
+  document.getElementById('quizTitle').textContent = t.title;
+  showScreen('quiz');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const t = tests[currentTest];
+  const q = t.questions[currentQ];
+  const total = t.questions.length;
+  document.getElementById('quizProgress').style.width = ((currentQ+1)/total*100) + '%';
+  document.getElementById('quizCounter').textContent = `Питання ${currentQ+1} з ${total}`;
+  document.getElementById('quizQuestion').textContent = q.q;
+  const optsEl = document.getElementById('quizOptions');
+  const labels = ['А','Б','В'];
+  optsEl.innerHTML = q.opts.map((opt, i) => `
+    <div class="quiz-opt" onclick="selectOpt(${i}, this)">
+      <div class="quiz-opt-num">${labels[i]}</div>
+      <span>${opt}</span>
+    </div>
+  `).join('');
+  document.getElementById('quizNext').disabled = true;
+  answers[currentQ] = undefined;
+}
+
+function selectOpt(idx, el) {
+  document.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[currentQ] = idx;
+  document.getElementById('quizNext').disabled = false;
+  const nextBtn = document.getElementById('quizNext');
+  const t = tests[currentTest];
+  nextBtn.textContent = (currentQ === t.questions.length - 1) ? 'Результат →' : 'Далі →';
+}
+
+function nextQuestion() {
+  const t = tests[currentTest];
+  if (currentQ < t.questions.length - 1) {
+    currentQ++;
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  const t = tests[currentTest];
+  const score = t.score(answers);
+  const res = t.result(score);
+  const colorMap = { 'var(--green)':'#2ECC71','var(--amber)':'#F39C12','var(--red)':'#E74C3C' };
+  const hex = colorMap[res.color] || '#2ECC71';
+  const recsHtml = res.recs.map(r => `
+    <div class="rec-item">
+      <div class="rec-dot" style="background:${hex}"></div>
+      <div class="rec-text">${r}</div>
+    </div>`).join('');
+  document.getElementById('resultContent').innerHTML = `
+    <div class="result-circle" style="background:${hex}22;border:2px solid ${hex}66">
+      <div class="result-score" style="color:${hex}">${score}</div>
+      <div class="result-max">балів</div>
+    </div>
+    <div class="result-title">${res.label}</div>
+    <div class="result-desc">${res.desc}</div>
+    <div class="result-recs">
+      <div class="result-recs-title">Рекомендації</div>
+      ${recsHtml}
+    </div>
+    <div style="display:flex;gap:10px;width:100%">
+      <button class="btn-secondary" style="flex:1" onclick="startTest('${currentTest}')">Пройти ще раз</button>
+      <button class="btn-next" style="flex:1;font-size:12px" onclick="showScreen('techniques')">Техніки →</button>
+    </div>
+  `;
+  showScreen('result');
+}
+
+// ── TECHNIQUES DATA ──────────────────────────
+const techniques = [
+  {
+    id:'t1', cat:'breath', emoji:'🫁', name:'Тактичне дихання 4-4-4-4',
+    tag:'Дихання · Швидкий ефект · Польові умови',
+    steps:[
+      { t:'Прийми зручне положення', d:'Сядь або стань рівно. Плечі розслаблені. Ноги стійко.' },
+      { t:'Вдих на 4 рахунки', d:'<strong>Вдихай повільно через ніс</strong>: 1... 2... 3... 4...' },
+      { t:'Затримай дихання на 4', d:'Не дихай: 1... 2... 3... 4... М\'язи розслаблені.' },
+      { t:'Видих на 4 рахунки', d:'<strong>Повільно видихай через рот</strong>: 1... 2... 3... 4...' },
+      { t:'Пауза на 4 рахунки', d:'Порожні легені: 1... 2... 3... 4... Повтори цикл 4-6 разів.' }
+    ]
+  },
+  {
+    id:'t2', cat:'breath', emoji:'🌊', name:'Дихання 4-7-8',
+    tag:'Дихання · Перед сном · Зняття тривоги',
+    steps:[
+      { t:'Вдих через ніс — 4 рахунки', d:'Повільний рівний вдих, живіт розширюється.' },
+      { t:'Затримка — 7 рахунків', d:'Утримуй повітря, м\'язи розслаблені. Це ключова частина.' },
+      { t:'Повільний видих — 8 рахунків', d:'Видихай через рот з легким шумом. Повністю спустоши легені.' },
+      { t:'Повтори 4 рази', d:'Не поспішай. Цей метод особливо ефективний перед сном.' }
+    ]
+  },
+  {
+    id:'t3', cat:'body', emoji:'💪', name:'М\'язова релаксація по Джекобсону',
+    tag:'Тіло · 10-15 хв · Зняття напруги',
+    steps:[
+      { t:'Стисни кулаки', d:'Стисни сильно на 5 сек, потім різко відпусти. Відчуй різницю.' },
+      { t:'Напруж плечі', d:'Підніми плечі до вух, напруж на 5 сек — відпусти. Тепло розходиться.' },
+      { t:'Напруж живіт', d:'Втягни живіт максимально на 5 сек — розслаб. Дихання нормалізується.' },
+      { t:'Напруж ступні', d:'Стисни пальці ніг вниз на 5 сек — відпусти. Ноги важкі і теплі.' },
+      { t:'5 хвилин відпочинку', d:'Лежи нерухомо, відчуй як тіло важіє. Думки уповільнюються.' }
+    ]
+  },
+  {
+    id:'t4', cat:'mind', emoji:'🎯', name:'Заземлення «5-4-3-2-1»',
+    tag:'Розум · Швидкий · При паніці',
+    steps:[
+      { t:'5 речей які БАЧИШ', d:'Озирнись і назви 5 предметів вголос або подумки. Деталізуй.' },
+      { t:'4 речі які ЧУЄШ', d:'Зупинись і почуй: вітер, кроки, мотор... Назви 4 звуки.' },
+      { t:'3 речі яких ТОРКАЄШСЯ', d:'Відчуй текстуру зброї, одягу, землі. Опиши 3 відчуття.' },
+      { t:'2 запахи', d:'Понюхай повітря, уніформу, ґрунт. Назви 2 запахи.' },
+      { t:'1 смак', d:'Відчуй смак у роті. Один смак — і ти тут, у теперішньому.' }
+    ]
+  },
+  {
+    id:'t5', cat:'quick', emoji:'⚡', name:'Швидке заспокоєння (30 сек)',
+    tag:'Швидка · Одразу після стресу',
+    steps:[
+      { t:'Один глибокий вдих', d:'Максимально глибоко. Затримай на 3 сек.' },
+      { t:'Різкий видих', d:'Видихни з силою через рот — «пффф». Скидай напругу.' },
+      { t:'Потисни кулак', d:'Стисни кулак дуже сильно на 3 сек — розтисни. Це скидає адреналін.' },
+      { t:'Одне слово-якір', d:'Скажи собі своє слово-якір: «Спокій», «Я справлюсь», «Тримайся».' }
+    ]
+  },
+  {
+    id:'t6', cat:'mind', emoji:'🧘', name:'Безпечне місце (уявна візуалізація)',
+    tag:'Розум · Відновлення · 5-10 хв',
+    steps:[
+      { t:'Заплющ очі', d:'Закрий очі, зроби 3 глибоких вдихи. Розслабся.' },
+      { t:'Уяви безпечне місце', d:'Місце де тобі добре і безпечно. Дім, ліс, берег. Будь-де.' },
+      { t:'Деталізуй картину', d:'Що ти бачиш? Які запахи? Який звук? Яке освітлення? Наповни деталями.' },
+      { t:'Побудь там 3-5 хвилин', d:'Дозволь собі повністю опинитися в тому місці. Відпочинь там.' },
+      { t:'Повернись поступово', d:'Зроби глибокий вдих, поворухни пальцями, відкрий очі. Ти відновлений.' }
+    ]
+  }
+];
+
+function renderTechs(cat) {
+  const list = document.getElementById('techList');
+  const filtered = cat === 'all' ? techniques : techniques.filter(t => t.cat === cat || (cat === 'quick' && t.cat === 'quick'));
+  list.innerHTML = filtered.map(t => `
+    <div class="tech-card" id="${t.id}" onclick="toggleTech('${t.id}')">
+      <div class="tech-header">
+        <div class="tech-emoji">${t.emoji}</div>
+        <div class="tech-info">
+          <div class="tech-name">${t.name}</div>
+          <div class="tech-tag">${t.tag}</div>
+        </div>
+        <div class="tech-chevron">›</div>
+      </div>
+      <div class="tech-body">
+        ${t.steps.map((s,i) => `
+          <div class="tech-step">
+            <div class="step-num">${i+1}</div>
+            <div class="step-text"><strong>${s.t}</strong><br>${s.d}</div>
+          </div>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleTech(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+function filterTech(cat, el) {
+  document.querySelectorAll('.tech-cat').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderTechs(cat);
+}
+
+// ── BREATHING ANIMATION ──────────────────────
+let breathInterval = null, breathPhase = 0;
+const breathPhases = [
+  { label: 'Вдих...', dur: 4000 },
+  { label: 'Затримка', dur: 4000 },
+  { label: 'Видих...', dur: 4000 },
+  { label: 'Пауза', dur: 4000 }
+];
+
+function toggleBreath() {
+  const circle = document.getElementById('breathCircle');
+  const guide = document.getElementById('breathGuide');
+  if (breathInterval) {
+    clearInterval(breathInterval);
+    clearTimeout(breathInterval);
+    breathInterval = null;
+    circle.classList.remove('breathing');
+    circle.textContent = 'СТАРТ';
+    guide.textContent = 'Натисни щоб розпочати.\nВдих 4 сек → Затримка 4 → Видих 4 → Пауза 4';
+    breathPhase = 0;
+  } else {
+    runBreath(circle, guide);
+  }
+}
+
+function runBreath(circle, guide) {
+  const phase = breathPhases[breathPhase % 4];
+  circle.textContent = phase.label;
+  guide.textContent = `${phase.label} — ${phase.dur/1000} секунди`;
+  circle.classList.toggle('breathing', breathPhase % 4 === 0 || breathPhase % 4 === 1);
+  breathInterval = setTimeout(() => {
+    breathPhase++;
+    runBreath(circle, guide);
+  }, phase.dur);
+}
+
+// ── INIT ─────────────────────────────────────
+renderTechs('all');
+</script>
+</div>
+</body>
+</html>
